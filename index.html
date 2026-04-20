@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seeds of Change - Erasmus+ Project</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script type="module">
+        // Importăm funcțiile necesare, inclusiv setDoc pentru ID-uri personalizate
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Configurația ta Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyAB88IWg-97wg8RGyT6oPVFrhoVovDj5_I",
+            authDomain: "seedsofchange-514a0.firebaseapp.com",
+            projectId: "seedsofchange-514a0",
+            storageBucket: "seedsofchange-514a0.firebasestorage.app",
+            messagingSenderId: "465967445399",
+            appId: "1:465967445399:web:01a5b570d5b840dcdcc0d2",
+            measurementId: "G-JWQQ54H87J"
+        };
+
+        // Inițializare Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Expunem funcțiile global pentru a fi văzute de script.js
+        window.db = db;
+        window.addDoc = addDoc;
+        window.collection = collection;
+        window.doc = doc;
+        window.updateDoc = updateDoc;
+        window.setDoc = setDoc; // Linie critică pentru ID-ul cu numele elevului
+        
+        console.log("SEEDS: Firebase and PDF systems ready.");
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <img src="images/erasmus_logo.png" alt="Erasmus+ Logo" class="logo">
+            <div class="project-info">
+                <h1>Seeds of Change: Cultivating Sustainable Agriculture for Future Generations</h1>
+                <p class="teacher-credit">Developed by Teacher Gabriela Neculai</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <section id="onboarding">
+            <h2>Welcome to the Assessment Module</h2>
+            <p>Please enter your details to start the activities.</p>
+            
+            <form id="student-form">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="text" id="grade" placeholder="Grade (9, 10, 11)" required>
+                <input type="text" id="school" placeholder="School Name" required>
+                
+                <select id="country" required>
+                    <option value="" disabled selected>Select your Country</option>
+                    <option value="Latvia">Latvia</option>
+                    <option value="Romania">Romania</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="North Macedonia">North Macedonia</option>
+                </select>
+
+                <button type="submit" id="start-btn">Enter Application</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
